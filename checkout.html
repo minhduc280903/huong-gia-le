@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F6F0E1">
+<title>Nâng cấp HƯƠNG® — Gói Nhà Pro & Gói Gia tộc</title>
+<meta name="description" content="Nâng cấp HƯƠNG®: Gói Nhà 49.000₫/tháng hoặc 490.000₫/năm, Gói Gia tộc 1.490.000₫/năm. Thanh toán MoMo, VNPay, thẻ — nhận mã kích hoạt ngay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F0E1;--paper2:#EDE4CC;--paper3:#FAF6EA;
+  --ink:#22190E;--ink2:#3A2E1C;--soft:#6E6250;
+  --red:#9E2B1C;--red2:#7A1F13;--red3:#C2403E;
+  --gold:#A8843C;--gold2:#C9A45C;--gold3:#E8D6A8;
+  --dark:#1C150D;--line:rgba(34,25,14,.14);
+  --serif:"Fraunces",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:light}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--red);color:var(--paper)}
+a{color:var(--red);text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.skip{position:absolute;left:-999px;top:10px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.skip:focus{left:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink)}
+.brand .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,var(--red3),var(--red2));color:var(--paper);font-family:var(--serif);font-weight:900;font-size:1.05rem;box-shadow:0 8px 20px -8px rgba(158,43,28,.6)}
+.brand b{font-family:var(--serif);font-size:1.15rem}
+.brand sup{color:var(--red);font-size:.55em}
+.wrap{max-width:720px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+.page{padding:clamp(28px,5vw,52px) 0 40px}
+.page h1{font-size:clamp(1.8rem,4.5vw,2.5rem);font-weight:750;margin-bottom:8px}
+.page .sub{color:var(--soft);max-width:54ch}
+.plans{display:grid;gap:12px;margin:26px 0}
+.plan{
+  border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;background:linear-gradient(180deg,var(--paper3),var(--paper));
+  display:flex;align-items:center;gap:16px;transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.plan:hover{border-color:var(--gold);transform:translateY(-2px)}
+.plan.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red);background:color-mix(in srgb,var(--red) 5%,var(--paper3))}
+.plan input{width:20px;height:20px;accent-color:var(--red);flex-shrink:0}
+.plan .pp{flex:1}
+.plan .pp small{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:block;line-height:1.7}
+.plan .pp b{font-family:var(--serif);font-size:1.4rem}
+.plan .pp .flag{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.plan .feats{font-size:.78rem;color:var(--soft);margin-top:4px;line-height:1.6}
+.plan .feats b{color:var(--ink)}
+.pay-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(180deg,var(--paper3),var(--paper));margin-bottom:14px}
+.pay-card h2{font-size:1.2rem;margin-bottom:14px}
+.frow{display:grid;gap:6px;margin-bottom:14px}
+.frow label{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.frow input{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper3);font-family:inherit;font-size:15px;outline:none;width:100%}
+.frow input:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}
+.methods{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+.method{
+  border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;cursor:pointer;background:var(--paper3);text-align:left;
+  font-family:inherit;transition:all .25s;
+}
+.method b{font-size:.9rem;display:block}
+.method small{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.method:hover{border-color:var(--gold)}
+.method.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.big-btn{
+  width:100%;border:none;border-radius:14px;padding:16px;margin-top:16px;
+  background:linear-gradient(130deg,var(--red3),var(--red2));color:var(--paper);
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  box-shadow:0 14px 30px -12px rgba(158,43,28,.7);transition:transform .2s,filter .2s;
+}
+.big-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.big-btn[disabled]{opacity:.5;pointer-events:none}
+.key-box{
+  margin-top:20px;border:2px dashed var(--gold);border-radius:16px;padding:22px;text-align:center;
+  background:color-mix(in srgb,var(--gold2) 12%,var(--paper3));
+}
+.key-box .k{font-family:var(--mono);font-size:clamp(1rem,3.4vw,1.35rem);font-weight:600;letter-spacing:.06em;margin:10px 0;word-break:break-all}
+.key-box .btn{
+  display:inline-block;background:var(--ink);color:var(--paper);border:none;border-radius:99px;padding:11px 24px;
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin:4px;
+  transition:transform .2s;
+}
+.key-box .btn.gold{background:linear-gradient(120deg,var(--gold2),var(--gold));color:var(--dark)}
+.key-box .btn:hover{transform:scale(1.04)}
+.howto{display:grid;gap:10px;margin:16px 0}
+.howto div{border:1px solid var(--line);border-radius:13px;padding:12px 16px;font-size:.9rem;display:flex;gap:12px;align-items:flex-start}
+.howto .n{font-family:var(--serif);font-weight:800;color:var(--red);flex-shrink:0;font-size:1.05rem;width:26px;text-align:center}
+.note-box{border:1.5px dashed var(--gold);border-radius:14px;padding:14px 18px;font-size:.83rem;color:var(--ink2);background:color-mix(in srgb,var(--gold2) 8%,var(--paper3));line-height:1.7;margin-top:16px}
+.note-box b{color:var(--red)}
+.faq{margin-top:26px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:8px;background:var(--paper3)}
+.faq summary{cursor:pointer;font-weight:600;font-size:.93rem}
+.faq p{font-size:.85rem;color:var(--soft);margin-top:8px}
+.footer{border-top:1px solid var(--line);margin-top:36px;padding:24px 0 36px;text-align:center;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.footer a{color:var(--soft)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">H</span><b translate="no">HƯƠNG<sup>®</sup></b></a>
+  <nav style="display:flex;gap:18px;font-size:.85rem">
+    <a href="huong.html" style="color:var(--ink);opacity:.8">Mở app</a>
+    <a href="blog/index.html" style="color:var(--ink);opacity:.8">Blog</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap page">
+  <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red)">Thanh toán · HƯƠNG®</div>
+  <h1>Nâng cấp, giữ lửa cho nhà</h1>
+  <p class="sub">Chọn gói, thanh toán, nhận <b>mã kích hoạt</b> ngay lập tức — mở app và nhập mã là xong.</p>
+
+  <div class="plans" id="plans">
+    <label class="plan">
+      <input type="radio" name="plan" value="month">
+      <div class="pp"><small>Gói Nhà · theo tháng · linh hoạt</small><b>49.000 ₫</b>
+        <div class="feats">Không giới hạn người mất · không giới hạn thành viên · văn khấn 8 loại · mâm cỗ 3 miền</div>
+      </div>
+    </label>
+    <label class="plan sel">
+      <input type="radio" name="plan" value="year" checked>
+      <div class="pp"><small>Gói Nhà · theo năm · tiết kiệm 17%<span class="flag">phổ biến</span></small><b>490.000 ₫</b>
+        <div class="feats">Toàn bộ tính năng + nhắc qua email cho cả nhà · sao lưu đám mây · hỗ trợ 1:1</div>
+      </div>
+    </label>
+    <label class="plan">
+      <input type="radio" name="plan" value="clan">
+      <div class="pp"><small>Gói Gia tộc · theo năm · cho dòng họ</small><b>1.490.000 ₫</b>
+        <div class="feats">Mọi tính năng + nhiều nhà cùng quản lý · lịch họp họ & quỹ dòng họ · người thân ở nước ngoài cùng vào</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="pay-card">
+    <h2>Thông tin thanh toán</h2>
+    <div class="frow">
+      <label for="email">Email nhận mã & hóa đơn</label>
+      <input id="email" type="email" name="email" autocomplete="email" placeholder="ban@email.com" inputmode="email">
+    </div>
+    <div class="frow" style="margin-bottom:10px">
+      <label>Phương thức thanh toán</label>
+      <div class="methods" id="methods">
+        <button type="button" class="method sel" data-m="momo"><b>MoMo</b><small>QR · ví điện tử</small></button>
+        <button type="button" class="method" data-m="vnpay"><b>VNPay</b><small>QR · thẻ nội địa</small></button>
+        <button type="button" class="method" data-m="stripe"><b>Thẻ quốc tế</b><small>Visa · Master · kiều bào</small></button>
+      </div>
+    </div>
+    <button class="big-btn" id="payBtn">Thanh toán ngay · nhận mã kích hoạt</button>
+
+    <div class="key-box hidden" id="result">
+      <div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Thanh toán thành công ✓</div>
+      <div style="font-size:.85rem;color:var(--soft);margin-top:4px">Gói <b id="resTier" style="color:var(--ink)"></b> · hết hạn <b id="resExp" style="color:var(--ink)"></b></div>
+      <div class="k" id="licKey">HUONG-XXXX</div>
+      <button class="btn" id="copyBtn">Copy mã kích hoạt</button>
+      <button class="btn gold" onclick="window.open('huong.html','_blank')">Mở app & kích hoạt</button>
+      <div style="font-size:.72rem;color:var(--soft);margin-top:10px">Mở app HƯƠNG® → Nâng cấp → nhập mã → xong. Mã dùng được cho nhiều thiết bị trong cùng gói.</div>
+    </div>
+
+    <div class="note-box hidden" id="paynote">
+      <b>Bản demo:</b> chưa nối cổng thanh toán thật. Bấm nút trên để trải nghiệm toàn bộ luồng: chọn gói → thanh toán → nhận mã kích hoạt → mở app nhập mã. Khi triển khai thật: nối MoMo/VNPay (Việt Nam) và Stripe qua công ty nước ngoài (kiều bào), webhook gửi mã tự động về email. Xem <a href="KINH-DOANH.md">KINH-DOANH.md</a>.
+    </div>
+  </div>
+
+  <div class="howto">
+    <div><span class="n">1</span><span>Chọn gói và điền email — bấm thanh toán.</span></div>
+    <div><span class="n">2</span><span>Nhận <b>mã kích hoạt</b> hiện ngay trên màn hình (và gửi về email khi nối cổng thật).</span></div>
+    <div><span class="n">3</span><span>Mở app HƯƠNG® → Nâng cấp → nhập mã. Mã mở khóa ngay, không cần mạng.</span></div>
+  </div>
+
+  <div class="faq">
+    <details>
+      <summary>Mã kích hoạt dùng được ở đâu?</summary>
+      <p>Trên mọi thiết bị mở được app (máy tính, điện thoại). Cùng một mã cho cả gói Nhà/Gia tộc — cả nhà chỉ cần một lần thanh toán.</p>
+    </details>
+    <details>
+      <summary>Dữ liệu sổ giỗ của tôi có lên mạng không?</summary>
+      <p>Không. Bản hiện tại lưu 100% trên máy bạn. Gói năm trở lên bật sao lưu đám mây (khi triển khai backend).</p>
+    </details>
+    <details>
+      <summary>Thanh toán từ nước ngoài được không?</summary>
+      <p>Được — chọn "Thẻ quốc tế". Ở bản thật, phần này chạy qua Stripe (cần công ty đăng ký nước ngoài) hoặc ZaloPay trong Zalo Mini App.</p>
+    </details>
+    <details>
+      <summary>Hủy gói tháng thế nào?</summary>
+      <p>Không gia hạn là hết hiệu lực. Sổ giỗ miễn phí vẫn dùng bình thường.</p>
+    </details>
+  </div>
+</main>
+
+<footer class="footer wrap">
+  <p><a href="index.html">HƯƠNG® — Sổ giỗ & Gia lễ</a> · © 2026 · <a href="KINH-DOANH.md">Kế hoạch kinh doanh</a> · <a href="blog/index.html">Blog</a></p>
+</footer>
+
+<script>
+(function(){
+  var PLAN = { month:['pro','Gói Nhà · tháng',1], year:['pro','Gói Nhà · năm',12], clan:['clan','Gói Gia tộc · năm',12] };
+  var selPlan = 'year', selMethod = 'momo';
+
+  function fnv1a(s){
+    var h = 2166136261 >>> 0;
+    for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function makeKey(tier, months){
+    var d = new Date(); d.setMonth(d.getMonth() + months);
+    var e = d.getFullYear() * 100 + (d.getMonth() + 1);
+    var ck = fnv1a(tier.toLowerCase() + '|' + e).toString(36).toUpperCase();
+    return 'HUONG-' + tier.toUpperCase() + '-' + e + '-' + ck;
+  }
+  function fmtExp(months){
+    var d = new Date(); d.setMonth(d.getMonth() + months);
+    return d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear();
+  }
+
+  $$('#plans input').forEach(function(r){
+    r.addEventListener('change', function(){ selPlan = r.value; $$('#plans .plan').forEach(function(p,i){ p.classList.toggle('sel', p === r.closest('.plan')); }); });
+  });
+  $$('#methods .method').forEach(function(m){
+    m.addEventListener('click', function(){
+      selMethod = m.dataset.m;
+      $$('#methods .method').forEach(function(x){ x.classList.toggle('sel', x === m); });
+    });
+  });
+  $('#payBtn').addEventListener('click', function(){
+    var p = PLAN[selPlan];
+    var email = $('#email').value.trim();
+    if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ alert('Email chưa đúng định dạng — ví dụ ban@email.com'); return; }
+    var key = makeKey(p[0], p[2]);
+    $('#licKey').textContent = key;
+    $('#resTier').textContent = p[1] + (email ? ' · ' + email : '');
+    $('#resExp').textContent = fmtExp(p[2]);
+    $('#result').classList.remove('hidden');
+    $('#paynote').classList.remove('hidden');
+    $('#payBtn').disabled = true;
+    $('#payBtn').textContent = 'Đã thanh toán — mã ở bên dưới ✓';
+    $('#result').scrollIntoView({behavior:'smooth', block:'center'});
+    try{ localStorage.setItem('huong.lastkey', key); }catch(e){}
+  });
+  $('#copyBtn').addEventListener('click', function(){
+    var k = $('#licKey').textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(k).then(function(){ $('#copyBtn').textContent = 'Đã copy ✓'; setTimeout(function(){ $('#copyBtn').textContent = 'Copy mã kích hoạt'; }, 2000); });
+    } else {
+      prompt('Copy mã kích hoạt:', k);
+    }
+  });
+
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+})();
+</script>
+</body>
+</html>

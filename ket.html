@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KẾT® — Dữ liệu kết lại thành hành động</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EFE3;
+  --paper-2:#EAE3D0;
+  --ink:#1B1713;
+  --ink-soft:#6C6450;
+  --verm:#E0422A;
+  --dark:#151B16;
+  --dark-2:#1E2620;
+  --line:rgba(27,23,19,.15);
+  --line-dark:rgba(243,239,227,.16);
+  --serif:"Fraunces",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-variation-settings:"opsz" 40;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--verm);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+
+/* grain */
+.grain{
+  position:fixed;inset:-50%;width:200%;height:200%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity:.055;pointer-events:none;z-index:60;
+  animation:grain 0.9s steps(4) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}
+  50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}
+  100%{transform:translate(2%,-1%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain{animation:none}
+}
+
+/* progress */
+.progress{
+  position:fixed;top:0;left:0;height:3px;background:var(--verm);
+  width:0;z-index:80;transition:width .12s linear;
+}
+
+/* nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,4vw,56px);
+  transition:background .35s,backdrop-filter .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:color-mix(in srgb,var(--paper) 82%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom-color:var(--line);
+}
+.logo{
+  font-family:var(--serif);font-weight:900;font-size:1.35rem;
+  letter-spacing:-.02em;display:flex;align-items:center;gap:9px;
+}
+.logo .tick{width:10px;height:10px;background:var(--verm);border-radius:50%;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
+.nav-links{display:flex;gap:34px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{position:relative;padding:4px 0;opacity:.78;transition:opacity .25s}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--verm);transform:scaleX(0);transform-origin:right;
+  transition:transform .35s cubic-bezier(.7,0,.3,1);
+}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:12px 20px;border-radius:999px;border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);cursor:pointer;
+  transition:background .3s,color .3s,transform .3s;
+  position:relative;overflow:hidden;
+}
+.btn::before{
+  content:"";position:absolute;inset:0;background:var(--ink);
+  transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.3,1);
+  z-index:-1;
+}
+.btn:hover{color:var(--paper)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.solid{background:var(--verm);border-color:var(--verm);color:var(--paper)}
+.btn.solid::before{background:var(--ink)}
+.nav .btn.solid{display:none}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .nav .btn.solid{display:inline-block;font-size:.68rem;padding:10px 16px}
+}
+
+/* wrap */
+main{position:relative;z-index:1}
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+/* hero */
+.hero{padding:clamp(130px,18vh,190px) 0 60px;overflow:hidden}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--verm)}
+h1{
+  font-size:clamp(3rem,8.4vw,7.3rem);
+  font-weight:620;line-height:.98;letter-spacing:-.03em;
+  max-width:13em;
+}
+h1 .it{font-style:italic;font-weight:480;color:var(--verm);position:relative;white-space:nowrap}
+h1 .u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--verm)}
+.hero-sub{
+  margin-top:34px;max-width:42ch;
+  font-size:clamp(1.02rem,1.4vw,1.22rem);line-height:1.55;
+  color:var(--ink-soft);
+}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;align-items:center;gap:18px;margin-top:42px;flex-wrap:wrap}
+.hero-note{
+  font-family:var(--mono);font-size:.68rem;color:var(--ink-soft);letter-spacing:.06em;
+  margin-top:18px;display:flex;align-items:center;gap:8px;
+}
+.hero-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--verm)}
+
+/* rotating badge */
+.badge-wrap{position:absolute;right:clamp(0px,4vw,60px);top:120px;width:clamp(130px,15vw,168px)}
+@media(max-width:900px){.badge-wrap{display:none}}
+.badge{animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge text{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;fill:var(--ink-soft);
+  text-transform:uppercase;
+}
+.badge-center{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem;font-weight:900}
+
+/* marquee */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:18px 0;margin-top:clamp(60px,9vh,110px);
+  overflow:hidden;white-space:nowrap;position:relative;
+  background:var(--paper-2);
+}
+.marquee::before,.marquee::after{
+  content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none;
+}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--paper-2),transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,var(--paper-2),transparent)}
+.marquee-track{display:inline-flex;gap:0;animation:scroll 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee span{
+  font-family:var(--mono);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;
+  display:inline-flex;align-items:center;color:var(--ink-soft);
+}
+.marquee .star{margin:0 34px;color:var(--verm);font-size:1rem}
+
+/* section head */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:600;letter-spacing:-.025em;line-height:1.02}
+.sec-head h2 em{font-style:italic;color:var(--verm)}
+.sec-note{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+.sec-note::before{content:"";width:26px;height:1px;background:var(--verm)}
+.section-pad{padding:clamp(90px,13vh,150px) 0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
+.stats > div{padding:clamp(28px,3.4vw,46px) 26px;border-right:1px solid var(--line)}
+.stats > div:last-child{border-right:none}
+.stats .num{font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats .num .suffix{color:var(--verm);font-style:italic;font-weight:480}
+.stats .lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px;line-height:1.7}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2){border-right:none}.stats>div{border-bottom:1px solid var(--line)}.stats>div:nth-child(3),.stats>div:nth-child(4){border-bottom:none}}
+
+/* features grid */
+.f-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.f-card{
+  border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.6vw,34px);
+  background:var(--paper);position:relative;overflow:hidden;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+}
+.f-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -28px rgba(27,23,19,.35)}
+.f-card .idx{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;color:var(--verm);
+  display:block;margin-bottom:20px;
+}
+.f-card h3{font-size:1.5rem;font-weight:600;letter-spacing:-.015em;margin-bottom:12px;line-height:1.1}
+.f-card p{font-size:.98rem;line-height:1.6;color:var(--ink-soft)}
+.f-card.wide{grid-column:span 7}
+.f-card.tall{grid-column:span 5}
+.f-card.mid{grid-column:span 4}
+@media(max-width:960px){.f-card.wide,.f-card.tall,.f-card.mid{grid-column:span 12}}
+
+/* mini charts */
+.chart{position:absolute;bottom:0;left:0;right:0;padding:0 34px;display:flex;align-items:flex-end;gap:9px;height:130px;opacity:.9}
+.chart i{
+  flex:1;background:linear-gradient(180deg,var(--verm),color-mix(in srgb,var(--verm) 35%,var(--paper-2)));
+  border-radius:6px 6px 0 0;transform-origin:bottom;
+}
+.f-card .chart i{transform:scaleY(0)}
+.f-card.in .chart i{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes grow{to{transform:scaleY(1)}}
+.dots{display:flex;gap:7px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.dots span{width:11px;height:11px;border-radius:50%;background:var(--paper-2);border:1.5px solid var(--line)}
+.dots span.on{background:var(--verm);border-color:var(--verm)}
+.circle{position:absolute;right:26px;top:26px;width:clamp(110px,12vw,140px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--verm) 0 68%,var(--paper-2) 68% 100%);display:grid;place-items:center}
+.circle::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper)}
+.circle b{position:relative;font-size:1.15rem;font-weight:650}
+.lines{position:absolute;left:0;right:0;bottom:0;padding:0 34px 30px;display:flex;flex-direction:column;gap:10px}
+.lines i{height:9px;border-radius:5px;background:var(--paper-2);position:relative;overflow:hidden}
+.lines i::after{content:"";position:absolute;inset:0;background:var(--verm);border-radius:5px;width:0}
+.f-card.in .lines i::after{animation:fill 1.1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes fill{to{width:var(--w)}}
+
+/* showcase dark */
+.showcase{background:var(--dark);color:var(--paper);border-radius:32px;margin-top:clamp(60px,8vh,90px);overflow:hidden}
+.showcase-in{display:grid;grid-template-columns:1fr 1.15fr;gap:0}
+@media(max-width:960px){.showcase-in{grid-template-columns:1fr}}
+.showcase-copy{padding:clamp(36px,5vw,70px);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line-dark)}
+@media(max-width:960px){.showcase-copy{border-right:none;border-bottom:1px solid var(--line-dark)}}
+.showcase-copy .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--verm);margin-bottom:26px;display:flex;align-items:center;gap:10px}
+.showcase-copy .tag::before{content:"";width:26px;height:1px;background:var(--verm)}
+.showcase-copy h3{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:560;letter-spacing:-.02em;line-height:1.05;margin-bottom:22px}
+.showcase-copy h3 em{font-style:italic;color:var(--verm)}
+.showcase-copy p{color:color-mix(in srgb,var(--paper) 72%,transparent);line-height:1.6;font-size:1rem;max-width:44ch}
+.showcase-copy .ticks{list-style:none;margin-top:30px;display:grid;gap:14px;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em}
+.showcase-copy .ticks li{display:flex;gap:12px;align-items:center}
+.showcase-copy .ticks li::before{content:"+";color:var(--verm);font-size:1.05rem;font-weight:600}
+
+/* dashboard mock */
+.dash{padding:clamp(30px,4.5vw,60px);display:grid;place-items:center}
+.dash-window{
+  width:100%;max-width:560px;background:var(--dark-2);
+  border:1px solid var(--line-dark);border-radius:16px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.7);
+  overflow:hidden;font-family:var(--mono);
+}
+.dash-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line-dark)}
+.dash-bar i{width:10px;height:10px;border-radius:50%;background:rgba(243,239,227,.14)}
+.dash-bar i:first-child{background:var(--verm)}
+.dash-bar .addr{margin-left:10px;font-size:.64rem;letter-spacing:.1em;color:color-mix(in srgb,var(--paper) 45%,transparent)}
+.dash-body{padding:22px}
+.dash-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.dash-row small{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 55%,transparent)}
+.dash-row big{font-size:1.9rem;font-weight:600;letter-spacing:-.02em}
+.dash-row big em{font-style:normal;color:var(--verm)}
+.dash-bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-bottom:24px}
+.dash-bars i{
+  flex:1;background:linear-gradient(180deg,var(--verm),color-mix(in srgb,var(--verm) 30%,transparent));
+  border-radius:5px 5px 0 0;transform:scaleY(0);transform-origin:bottom;
+}
+.dash-window.in .dash-bars i{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+.dash-week{display:flex;justify-content:space-between;font-size:.58rem;letter-spacing:.14em;color:color-mix(in srgb,var(--paper) 45%,transparent);margin-bottom:26px}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dash-stat{border:1px solid var(--line-dark);border-radius:10px;padding:14px}
+.dash-stat small{display:block;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 50%,transparent);margin-bottom:8px}
+.dash-stat b{font-size:1.05rem;font-weight:500}
+.dash-stat .up{color:var(--verm);font-size:.6rem;letter-spacing:.08em;margin-left:4px}
+.float-note{
+  position:absolute;right:-26px;bottom:26px;background:var(--verm);color:var(--paper);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:12px 18px;border-radius:10px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);
+  transform:rotate(-4deg);animation:bob 3.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-8px)}}
+.dash-wrap{position:relative;width:100%;max-width:560px}
+@media(max-width:960px){.float-note{right:6px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+@media(max-width:960px){.steps{grid-template-columns:1fr}}
+.step{border-top:2px solid var(--ink);padding-top:24px;position:relative}
+.step .n{font-size:4.2rem;font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ink);letter-spacing:-.04em;transition:all .4s}
+.step:hover .n{-webkit-text-stroke:1.5px var(--verm);color:color-mix(in srgb,var(--verm) 12%,transparent)}
+.step h3{font-size:1.4rem;font-weight:600;margin:18px 0 12px;letter-spacing:-.01em}
+.step p{color:var(--ink-soft);line-height:1.6;font-size:.98rem}
+.step .mono-lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--verm);display:block;margin-bottom:10px}
+
+/* quote big */
+.bigquote{padding:clamp(100px,14vh,170px) 0;text-align:center;position:relative}
+.bigquote::before{
+  content:"";position:absolute;left:50%;top:0;width:1px;height:clamp(40px,6vh,70px);background:var(--verm);
+}
+.bigquote blockquote{
+  font-size:clamp(1.7rem,4vw,3.3rem);font-weight:500;letter-spacing:-.02em;line-height:1.18;
+  max-width:20em;margin:0 auto;font-style:italic;
+}
+.bigquote blockquote .mark{color:var(--verm)}
+.bigquote cite{
+  display:block;margin-top:34px;font-style:normal;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+}
+.bigquote cite b{color:var(--ink);font-weight:600}
+
+/* testimonials */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.t-grid{grid-template-columns:1fr}}
+.t-card{
+  border:1px solid var(--line);border-radius:20px;padding:30px;
+  display:flex;flex-direction:column;gap:22px;background:var(--paper);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+}
+.t-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -28px rgba(27,23,19,.35)}
+.t-card .stars{color:var(--verm);letter-spacing:.3em;font-size:.85rem}
+.t-card p{font-size:1.02rem;line-height:1.55;font-style:italic;flex:1}
+.t-who{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.t-ava{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.8rem;font-weight:600;
+}
+.t-who b{display:block;font-size:.95rem;font-weight:600}
+.t-who small{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* pricing */
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media(max-width:960px){.p-grid{grid-template-columns:1fr}}
+.p-card{
+  border:1px solid var(--line);border-radius:22px;padding:clamp(28px,3vw,40px);
+  display:flex;flex-direction:column;background:var(--paper);position:relative;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.p-card:hover{transform:translateY(-6px)}
+.p-card.feat{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 30px 60px -30px rgba(27,23,19,.55)}
+.p-card.feat .price, .p-card.feat .pl, .p-card.feat li, .p-card.feat .per{color:inherit}
+.p-flag{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--verm);color:var(--paper);font-family:var(--mono);
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px;border-radius:999px;
+}
+.pl{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:20px}
+.price{font-size:3.4rem;font-weight:650;letter-spacing:-.04em;line-height:1}
+.price small{font-size:1rem;font-weight:400;letter-spacing:0}
+.per{font-family:var(--mono);font-size:.64rem;color:var(--ink-soft);margin-top:10px;display:block}
+.p-card ul{list-style:none;margin:30px 0 34px;display:grid;gap:13px}
+.p-card li{display:flex;gap:12px;align-items:flex-start;font-size:.96rem;line-height:1.5;color:var(--ink-soft)}
+.p-card li::before{content:"✓";font-family:var(--mono);color:var(--verm);font-weight:700}
+.p-card.feat li::before{color:var(--verm)}
+.p-card.feat .btn{color:var(--paper);border-color:var(--paper)}
+.p-card.feat .btn::before{background:var(--paper)}
+.p-card.feat .btn:hover{color:var(--ink)}
+.p-card .btn{margin-top:auto;width:100%;border-radius:14px;padding:15px}
+
+/* cta final */
+.cta-final{padding:clamp(120px,17vh,210px) 0 clamp(90px,12vh,150px);text-align:center}
+.cta-final h2{font-size:clamp(2.6rem,7vw,6rem);font-weight:600;letter-spacing:-.03em;line-height:1;max-width:14em;margin:0 auto}
+.cta-final h2 em{font-style:italic;color:var(--verm)}
+.cta-final .btn{margin-top:44px;font-size:.78rem;padding:18px 38px}
+.cta-mail{
+  display:block;margin-top:34px;font-family:var(--mono);font-size:.8rem;letter-spacing:.16em;
+  color:var(--ink-soft);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--verm);
+  transition:color .3s;
+}
+.cta-mail:hover{color:var(--ink)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 40px;position:relative}
+.f-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:56px}
+.f-col h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:18px}
+.f-col a{display:block;padding:6px 0;font-size:1rem;color:var(--ink);opacity:.85;transition:opacity .25s,color .25s}
+.f-col a:hover{opacity:1;color:var(--verm)}
+.f-brand{font-size:1.6rem;font-weight:900;letter-spacing:-.02em;line-height:1.2;max-width:8ch}
+.f-brand span{display:block;font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px;line-height:1.8}
+.f-bottom{
+  border-top:1px solid var(--line);padding-top:26px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.giant-word{
+  font-size:clamp(5rem,17vw,16rem);font-weight:900;letter-spacing:-.04em;line-height:.8;
+  color:transparent;-webkit-text-stroke:1.5px var(--line);text-align:center;
+  user-select:none;pointer-events:none;white-space:nowrap;
+  margin-top:10px;
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}
+.rv.d2{transition-delay:.16s}
+.rv.d3{transition-delay:.24s}
+.rv.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .chart i,.lines i::after,.dash-bars i{animation:none!important;transform:scaleY(1)!important;width:var(--w)!important}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a href="#" class="logo"><span class="tick"></span>KẾT<span style="font-size:.7em;color:var(--verm)">®</span></a>
+  <nav class="nav-links">
+    <a href="#tinh-nang">Tính năng</a>
+    <a href="#san-pham">Sản phẩm</a>
+    <a href="#cach-hoat-dong">Cách hoạt động</a>
+    <a href="#bang-gia">Bảng giá</a>
+  </nav>
+  <button class="btn">Dùng thử miễn phí</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge-wrap" aria-hidden="true">
+      <svg class="badge" viewBox="0 0 120 120" width="100%" height="100%">
+        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#circ">KẾT PHÂN TÍCH DỮ LIỆU · TỪ 2026 ·</textPath></text>
+      </svg>
+      <div class="badge-center">KẾT</div>
+    </div>
+
+    <div class="wrap">
+      <span class="eyebrow rv in">Phân tích dữ liệu cho người làm sản phẩm</span>
+      <h1 class="rv in d1">Dữ liệu <span class="it">kết lại</span>,<br>quyết định <span class="u">bật ra</span>.</h1>
+      <p class="hero-sub rv in d2"><strong>KẾT</strong> kéo mọi nguồn số liệu — doanh thu, người dùng, vận hành — về một bảng điều khiển duy nhất. Không cần SQL, không cần chờ báo cáo. <strong>Hỏi bằng tiếng Việt, nhận câu trả lời tức thì.</strong></p>
+      <div class="hero-cta rv in d3">
+        <button class="btn solid">Bắt đầu miễn phí 14 ngày</button>
+        <button class="btn">Xem bản demo</button>
+      </div>
+      <p class="hero-note rv in d4">Không cần thẻ tín dụng · Thiết lập trong 5 phút · Hủy bất cứ lúc nào</p>
+    </div>
+
+    <div class="marquee rv in d4" aria-hidden="true">
+      <div class="marquee-track">
+        <span>LotusPay <i class="star">✦</i> BambooLab <i class="star">✦</i> Pho.Tech <i class="star">✦</i> Mekong Fin <i class="star">✦</i> Nhan Coffee <i class="star">✦</i> Sài Gòn Studio <i class="star">✦</i> Hà Nội Roasters <i class="star">✦</i> Viet&Co <i class="star">✦</i> Golden Rice Bank <i class="star">✦</i> Chanh Travel</span>
+        <span>LotusPay <i class="star">✦</i> BambooLab <i class="star">✦</i> Pho.Tech <i class="star">✦</i> Mekong Fin <i class="star">✦</i> Nhan Coffee <i class="star">✦</i> Sài Gòn Studio <i class="star">✦</i> Hà Nội Roasters <i class="star">✦</i> Viet&Co <i class="star">✦</i> Golden Rice Bank <i class="star">✦</i> Chanh Travel</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap" style="padding-top:10px">
+    <div class="stats rv">
+      <div>
+        <div class="num"><span data-count="24000">0</span><span class="suffix">+</span></div>
+        <div class="lbl">Chỉ số được theo dõi mỗi ngày</div>
+      </div>
+      <div>
+        <div class="num"><span data-count="1200">0</span><span class="suffix">+</span></div>
+        <div class="lbl">Đội ngũ đang dùng mỗi tháng</div>
+      </div>
+      <div>
+        <div class="num"><span data-count="99.98" data-dec="2">0</span><span class="suffix">%</span></div>
+        <div class="lbl">Thời gian hoạt động liên tục</div>
+      </div>
+      <div>
+        <div class="num"><span data-count="4">0</span><span class="suffix">ph</span></div>
+        <div class="lbl">Trung bình để kết nối nguồn dữ liệu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="wrap section-pad" id="tinh-nang">
+    <div class="sec-head rv">
+      <h2>Không chỉ là <em>bảng số.</em><br>Là cách bạn nhìn việc kinh doanh.</h2>
+      <span class="sec-note">4 trụ cột / của KẾT</span>
+    </div>
+
+    <div class="f-grid">
+      <div class="f-card wide rv">
+        <span class="idx">/ 01</span>
+        <h3>Hỏi bằng tiếng Việt</h3>
+        <p>"Doanh thu tháng này so với tháng trước thế nào?" — KẾT hiểu ngữ cảnh, tự viết truy vấn và trả lời kèm biểu đồ. Không AI "ảo", mọi con số đều truy vết được về nguồn.</p>
+        <div class="dots"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+        <div class="chart" style="padding-top:8px">
+          <i style="height:34%;--d:.1s"></i><i style="height:52%;--d:.16s"></i><i style="height:41%;--d:.22s"></i><i style="height:68%;--d:.28s"></i><i style="height:55%;--d:.34s"></i><i style="height:82%;--d:.4s"></i><i style="height:71%;--d:.46s"></i><i style="height:95%;--d:.52s"></i>
+        </div>
+      </div>
+
+      <div class="f-card tall rv d1">
+        <span class="idx">/ 02</span>
+        <h3>Kết mọi nguồn</h3>
+        <p>200+ tích hợp sẵn: Shopify, Google Ads, POS, Ngân hàng, bảng tính… kéo về tự động mỗi 5 phút.</p>
+        <div class="lines">
+          <i style="--w:92%;--d:.1s"></i>
+          <i style="--w:74%;--d:.2s"></i>
+          <i style="--w:100%;--d:.3s"></i>
+          <i style="--w:58%;--d:.4s"></i>
+        </div>
+      </div>
+
+      <div class="f-card mid rv">
+        <span class="idx">/ 03</span>
+        <h3>Cảnh báo sớm</h3>
+        <p>Báo động qua Zalo, email hay Slack khi chỉ số lệch khỏi quỹ đạo — trước khi nó thành vấn đề.</p>
+      </div>
+
+      <div class="f-card mid rv d1">
+        <span class="idx">/ 04</span>
+        <h3>Báo cáo tự động</h3>
+        <p>Bản tóm tắt sáng Chủ nhật, gửi thẳng cho ban lãnh đạo. Đúng thời điểm, đúng người, đúng con số.</p>
+        <div class="circle"><b>68%</b></div>
+      </div>
+
+      <div class="f-card mid rv d2">
+        <span class="idx">/ 05</span>
+        <h3>Riêng tư của bạn</h3>
+        <p>Mã hóa đầu cuối, trung tâm dữ liệu tại Việt Nam, cam kết không bán dữ liệu. Bao giờ cũng vậy.</p>
+        <div class="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="wrap" id="san-pham">
+    <div class="showcase rv">
+      <div class="showcase-in">
+        <div class="showcase-copy">
+          <span class="tag">Bảng điều khiển / thực tế</span>
+          <h3>Một màn hình.<br><em>Mọi câu trả lời.</em></h3>
+          <p>KẾT tập hợp doanh thu, người dùng mới và hành vi mua hàng thành một nhịp thở duy nhất của doanh nghiệp. Nhìn vào đâu cũng thấy vấn đề — và cơ hội.</p>
+          <ul class="ticks">
+            <li>Thời gian thực, cập nhật mỗi 5 phút</li>
+            <li>So sánh theo tuần, tháng, quý tự động</li>
+            <li>Xuất PDF một chạm cho cuộc họp</li>
+          </ul>
+        </div>
+        <div class="dash">
+          <div class="dash-wrap">
+            <div class="dash-window" id="dashWin">
+              <div class="dash-bar">
+                <i></i><i></i><i></i>
+                <span class="addr">ket.app/dashboard</span>
+              </div>
+              <div class="dash-body">
+                <div class="dash-row">
+                  <div><small>Tổng doanh thu · tháng này</small><big><span data-count="8" data-prefix="">8</span><em>,4 tỷ ₫</em></big></div>
+                </div>
+                <div class="dash-bars">
+                  <i style="height:42%;--d:.1s"></i><i style="height:58%;--d:.17s"></i><i style="height:47%;--d:.24s"></i><i style="height:72%;--d:.31s"></i><i style="height:63%;--d:.38s"></i><i style="height:88%;--d:.45s"></i><i style="height:100%;--d:.52s"></i>
+                </div>
+                <div class="dash-week">
+                  <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+                </div>
+                <div class="dash-stats">
+                  <div class="dash-stat"><small>Người dùng mới</small><b>12.4k <span class="up">▲ 8%</span></b></div>
+                  <div class="dash-stat"><small>Tỷ lệ chuyển đổi</small><b>4.7% <span class="up">▲ 0.3</span></b></div>
+                  <div class="dash-stat"><small>Khách quay lại</small><b>61% <span class="up">▲ 2%</span></b></div>
+                </div>
+              </div>
+            </div>
+            <div class="float-note">+18% so với tuần trước</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="wrap section-pad" id="cach-hoat-dong">
+    <div class="sec-head rv">
+      <h2>Đi từ số 0 đến <em>câu trả lời</em><br>trong ba bước.</h2>
+      <span class="sec-note">Quy trình / đơn giản</span>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <span class="mono-lbl">Bước 01</span>
+        <div class="n">01</div>
+        <h3>Kết nối nguồn dữ liệu</h3>
+        <p>Chọn từ 200+ tích hợp hoặc tải file lên. KẾT tự nhận diện cột, đơn vị tiền tệ và định dạng ngày tháng — khỏi sửa tay.</p>
+      </div>
+      <div class="step rv d1">
+        <span class="mono-lbl">Bước 02</span>
+        <div class="n">02</div>
+        <h3>Đặt câu hỏi</h3>
+        <p>Gõ bằng tiếng Việt tự nhiên: "Đơn hàng theo khu vực tháng 7?" KẾT trả lời bằng bảng và biểu đồ trong chưa đầy 3 giây.</p>
+      </div>
+      <div class="step rv d2">
+        <span class="mono-lbl">Bước 03</span>
+        <div class="n">03</div>
+        <h3>Chia sẻ & hành động</h3>
+        <p>Chia sẻ bảng điều khiển với cả đội, đặt cảnh báo tự động, và biến số liệu thành quyết định ngay trong ngày.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="bigquote rv">
+    <div class="wrap">
+      <blockquote>Trước đây muốn biết "tại sao doanh thu giảm" phải đợi 3 ngày. Giờ với KẾT,<span class="mark"> câu trả lời đến trước cả khi tôi uống xong cà phê.</span></blockquote>
+      <cite><b>Minh Trần</b> · Giám đốc Sản phẩm, LotusPay</cite>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="wrap section-pad" style="padding-top:0">
+    <div class="f-grid">
+      <div class="t-card rv" style="grid-column:span 4">
+        <span class="stars">★★★★★</span>
+        <p>"Tôi từng ghét số liệu. Giờ đội sale gửi cảnh báo của KẾT cho nhau như bắt buộc phải đọc."</p>
+        <div class="t-who">
+          <div class="t-ava">HL</div>
+          <div><b>Hạnh Lê</b><small>CEO · Mekong Fin</small></div>
+        </div>
+      </div>
+      <div class="t-card rv d1" style="grid-column:span 4">
+        <span class="stars">★★★★★</span>
+        <p>"Thiết lập xong trong một buổi chiều. Báo cáo quản trị trước kia mất 2 ngày/tháng — giờ tự chạy."</p>
+        <div class="t-who">
+          <div class="t-ava">TB</div>
+          <div><b>Tuấn Bùi</b><small>CFO · Golden Rice Bank</small></div>
+        </div>
+      </div>
+      <div class="t-card rv d2" style="grid-column:span 4">
+        <span class="stars">★★★★★</span>
+        <p>"Hỏi bằng tiếng Việt mà ra biểu đồ đẹp hơn cả đội data cũ của tôi. Thành thật mà nói."</p>
+        <div class="t-who">
+          <div class="t-ava">NP</div>
+          <div><b>Ngọc Phạm</b><small>Founder · Pho.Tech</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="wrap section-pad" id="bang-gia" style="padding-top:0">
+    <div class="sec-head rv">
+      <h2>Bảng giá <em>minh bạch.</em><br>Không chi phí ẩn.</h2>
+      <span class="sec-note">Thanh toán / tháng hoặc năm</span>
+    </div>
+    <div class="p-grid">
+      <div class="p-card rv">
+        <span class="pl">Khởi đầu</span>
+        <div class="price">0<small> ₫</small></div>
+        <span class="per">miễn phí mãi mãi · 1 người dùng</span>
+        <ul>
+          <li>3 nguồn dữ liệu</li>
+          <li>10 câu hỏi AI mỗi ngày</li>
+          <li>Bảng điều khiển cơ bản</li>
+          <li>Hỗ trợ qua email</li>
+        </ul>
+        <button class="btn">Bắt đầu miễn phí</button>
+      </div>
+      <div class="p-card feat rv d1">
+        <span class="p-flag">Phổ biến nhất</span>
+        <span class="pl" style="color:color-mix(in srgb,var(--paper) 70%,transparent)">Kết nối</span>
+        <div class="price">790<span style="font-size:1.2rem">k</span><small> ₫</small></div>
+        <span class="per" style="color:color-mix(in srgb,var(--paper) 60%,transparent)">mỗi tháng · tính theo năm</span>
+        <ul>
+          <li>Không giới hạn nguồn dữ liệu</li>
+          <li>Hỏi AI không giới hạn</li>
+          <li>Cảnh báo qua Zalo & Slack</li>
+          <li>Báo cáo tự động hằng tuần</li>
+          <li>5 người dùng</li>
+        </ul>
+        <button class="btn">Dùng thử 14 ngày</button>
+      </div>
+      <div class="p-card rv d2">
+        <span class="pl">Doanh nghiệp</span>
+        <div class="price">Liên hệ</div>
+        <span class="per">định giá theo nhu cầu</span>
+        <ul>
+          <li>Người dùng không giới hạn</li>
+          <li>SSO & kiểm soát truy cập</li>
+          <li>Trung tâm dữ liệu riêng</li>
+          <li>Chuyên gia triển khai 1:1</li>
+          <li>SLA 99.99%</li>
+        </ul>
+        <button class="btn">Nói chuyện với chúng tôi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-final rv">
+    <div class="wrap">
+      <h2>Sẵn sàng để dữ liệu<br><em>kết lại</em> thành hành động?</h2>
+      <button class="btn solid">Tạo tài khoản miễn phí</button>
+      <a class="cta-mail" href="mailto:hello@ket.app">hello@ket.app</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">KẾT<span style="color:var(--verm)">®</span>
+        <span>Phân tích dữ liệu<br>cho người làm sản phẩm.<br>Làm từ Việt Nam, dùng khắp nơi.</span>
+      </div>
+      <div class="f-col"><h4>Sản phẩm</h4><a href="#">Tính năng</a><a href="#">Bảng giá</a><a href="#">Tích hợp</a><a href="#">Bản cập nhật</a></div>
+      <div class="f-col"><h4>Công ty</h4><a href="#">Về chúng tôi</a><a href="#">Blog</a><a href="#">Tuyển dụng</a><a href="#">Liên hệ</a></div>
+      <div class="f-col"><h4>Pháp lý</h4><a href="#">Điều khoản</a><a href="#">Quyền riêng tư</a><a href="#">Bảo mật dữ liệu</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 KẾT Analytics · Hà Nội & TP.HCM</span>
+      <span>Viết bằng máu · mồ hôi · và dữ liệu sạch</span>
+    </div>
+  </div>
+  <div class="giant-word" aria-hidden="true">KẾT®</div>
+</footer>
+
+<script>
+(function(){
+  var progress=document.getElementById('progress');
+  function onScroll(){progress.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100+'%'}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var nav=document.getElementById('nav');
+  function navBg(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  window.addEventListener('scroll',navBg,{passive:true});navBg();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.rv, .f-card, .dash-window').forEach(function(el){io.observe(el)});
+
+  function fmt(n,dec){return n.toLocaleString('vi-VN',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0})}
+  var cio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target, dec=+(el.dataset.dec||0), end=parseFloat(el.dataset.count), t0=null, dur=1500;
+      function step(t){
+        if(!t0)t0=t;
+        var p=Math.min((t-t0)/dur,1), ease=1-Math.pow(1-p,3);
+        el.textContent=fmt(end*ease,dec);
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      cio.unobserve(el);
+    });
+  },{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+})();
+</script>
+</body>
+</html>
