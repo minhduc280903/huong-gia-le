@@ -43,12 +43,14 @@ So với đối thủ 500k–10M/năm (gia phả SaaS) và 1M/năm (Đại Việ
 - **Giai đoạn 2:** nối **MoMo/VNPay QR** cho khách Việt (mã QR tĩnh theo gói → tự động gửi mã sau khi xác nhận chuyển khoản, hoặc cổng chính thức).
 - **Giai đoạn 3 (kiều bào):** **Stripe** — lưu ý Stripe không hỗ trợ công ty đăng ký Việt Nam, cần công ty nước ngoài (Stripe Atlas) hoặc **Zalo Mini App + ZaloPay** (kiều bào dùng Zalo sẵn).
 
-## 6. Deploy (15 phút, miễn phí)
+## 6. Deploy (ĐÃ XONG — 14/8/2026)
 
-1. Đăng ký **Netlify** (hoặc Vercel) → kéo thả thư mục dự án.
-2. Domain tùy chọn: `huong.app` (~250k/năm).
-3. Nâng cấp HTTPS tự động — file:// chuyển sang https://, mọi thứ vẫn chạy.
-4. Google Search Console → gửi URL blog để index.
+- **Site đang sống:** https://minhduc280903.github.io/huong-gia-le/
+- App: `.../huong.html` · Thanh toán: `.../checkout.html` · Blog: `.../blog/`
+- QR code in: `qr-huong.png` (mang mã nguồn `?src=qr`)
+- Cách cập nhật: sửa file → `git add -A && git commit -m "..." && git push` → GitHub Actions tự deploy sau ~30 giây
+- Domain riêng khi muốn: mua `huong.app` (~250k/năm), vào repo Settings → Pages → đăng ký custom domain
+- **Tiếp theo: Google Search Console** → thêm URL `https://minhduc280903.github.io/huong-gia-le/` → gửi index 5 URL chính + blog. (Cần đăng nhập Google của bạn — tôi không làm được.)
 
 ## 7. KPI 90 ngày đầu
 

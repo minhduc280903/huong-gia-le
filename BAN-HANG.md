@@ -1,4 +1,4 @@
-# BÁN HÀNG — HƯƠNG® đi đâu, nói gì, đăng gì
+﻿# BÁN HÀNG — HƯƠNG® đi đâu, nói gì, đăng gì
 
 > Nguyên tắc vàng: **không spam, bán bằng bài có ích.** Mỗi bài đăng phải tặng người đọc một thứ họ cần (bài văn khấn, cách tính giỗ, lịch nhuận…) rồi mới giới thiệu app. Người Việt mua bằng lòng tin, không mua bằng quảng cáo.
 
@@ -21,7 +21,7 @@
 
 ## 2. Sáu bài viết mẫu — copy-paste là đăng
 
-Mọi link dùng dạng `https://trang-cua-ban.net/index.html?src=zalo` (thay `zalo` bằng mã kênh: `fb`, `webtretho`, `voz`, `kieubao`, `dich-vu`… — app tự ghi nhận nguồn nào bán được).
+Mọi link dùng dạng `https://minhduc280903.github.io/huong-gia-le/index.html?src=zalo` (thay `zalo` bằng mã kênh: `fb`, `webtretho`, `voz`, `kieubao`, `dich-vu`… — app tự ghi nhận nguồn nào bán được).
 
 ### Bài A — Giới thiệu đơn giản (nhóm gia đình/dòng họ, đăng 1 lần/ngày/tuần)
 > Nhà nào cũng có sổ giỗ — mà sổ giấy thì chỉ một người giữ, đến ngày giỗ cả nhà hớt hải gọi nhau.
@@ -34,7 +34,7 @@ Mọi link dùng dạng `https://trang-cua-ban.net/index.html?src=zalo` (thay `z
 >
 > Không cần cài đặt, không cần đăng ký, dữ liệu nằm trên máy bạn. Đúng phong tục: giỗ tháng nhuận tự về tháng chính, ngày 30 tháng thiếu tự chuyển 29.
 >
-> Mở thử 30 giây: https://trang-cua-ban.net/index.html?src=zalo
+> Mở thử 30 giây: https://minhduc280903.github.io/huong-gia-le/index.html?src=zalo
 > Nhà nào thấy hữu ích thì share cho anh em họ hàng nhé.
 
 ### Bài B — Câu chuyện cảm xúc (đăng tối, chạm vào nỗi đau)
@@ -45,7 +45,7 @@ Mọi link dùng dạng `https://trang-cua-ban.net/index.html?src=zalo` (thay `z
 > Nên mình làm HƯƠNG® — cái sổ giỗ điện tử: ghi ông bà vào một lần, tự nó nhớ hết năm này qua năm khác. Còn nhắc trước cả ngày để kịp sắm lễ, kịp mua vé về quê.
 >
 > Không bán gì cả, app miễn phí cho 3 người mất. Đủ dùng cho nhà ai không quá đông người quá cố.
-> https://trang-cua-ban.net/index.html?src=fb
+> https://minhduc280903.github.io/huong-gia-le/index.html?src=fb
 >
 > Các bạn có ai từng quên ngày giỗ như mình không?
 
@@ -59,9 +59,9 @@ Mọi link dùng dạng `https://trang-cua-ban.net/index.html?src=zalo` (thay `z
 > • Giỗ hết (Đại Tường) = ngày mất + 730 ngày, sau đó mới tới giỗ thường hằng năm
 >
 > (Nguồn: Báo Giác Ngộ, Wikipedia — có đủ 4 mốc kèm văn khấn riêng từng lễ trong app HƯƠNG®. Khai ngày mất một lần là app tự nhắc, không sót ngày nào.)
-> https://trang-cua-ban.net/index.html?src=fb-tang
+> https://minhduc280903.github.io/huong-gia-le/index.html?src=fb-tang
 >
-> Bài chi tiết: https://trang-cua-ban.net/blog/cach-tinh-49-ngay-100-ngay-gio-dau-gio-het.html
+> Bài chi tiết: https://minhduc280903.github.io/huong-gia-le/blog/cach-tinh-49-ngay-100-ngay-gio-dau-gio-het.html
 
 ### Bài D — Kiều bào (nhóm "Người Việt tại Mỹ/Úc/Đức/Nhật…")
 > Nhà mình ở Mỹ 20 năm rồi, cái bàn thờ vọng vẫn đặt trang trọng trong phòng khách. Nhưng nhớ ngày giỗ ông bà theo lịch âm ở xứ sở này… ác mộng.
@@ -72,7 +72,7 @@ Mọi link dùng dạng `https://trang-cua-ban.net/index.html?src=zalo` (thay `z
 > • Chạy trên máy, không cần mạng nhanh, không cần tài khoản
 > • Đến ngày giỗ mình gửi tin nhắn nhắc vào nhóm Zalo cả nhà ở Việt Nam — đỡ nhau được việc lớn
 >
-> https://trang-cua-ban.net/index.html?src=kieubao
+> https://minhduc280903.github.io/huong-gia-le/index.html?src=kieubao
 >
 > Có ai ngoài này cũng giữ bàn thờ vọng không ạ?
 
@@ -85,7 +85,7 @@ Mọi link dùng dạng `https://trang-cua-ban.net/index.html?src=zalo` (thay `z
 > • Mâm cỗ theo vùng, chia việc cho từng chi
 > • Giá bằng 1/3 mấy phần mềm gia phả trên mạng mà không cần cài đặt, không cần kỹ thuật
 >
-> Mời bác xem thử bản miễn phí trước đã: https://trang-cua-ban.net/index.html?src=ho-ho
+> Mời bác xem thử bản miễn phí trước đã: https://minhduc280903.github.io/huong-gia-le/index.html?src=ho-ho
 
 ### Bài F — Gửi dịch vụ đồ cúng / cửa hàng gà cúng (B2B, kiếm hoa hồng)
 > Chào anh/chị. Em đang vận hành app HƯƠNG® — sổ giỗ gia đình, mỗi tháng có vài nghìn người mở app để xem lịch giỗ và mâm cỗ.
