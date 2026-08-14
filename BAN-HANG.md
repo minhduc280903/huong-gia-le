@@ -21,6 +21,9 @@
 
 ## 2. Sáu bài viết mẫu — copy-paste là đăng
 
+> Link chia sẻ gọn (bài giới thiệu ngắn, không cần mở file): https://gist.github.com/minhduc280903/d931548ec401abeebba5e68563f94b9c
+> SEO đã chạy: sitemap.xml + robots.txt + IndexNow (Bing/DuckDuckGo/Copilot) đã nộp 8 URL, 14/8/2026. Google Search Console vẫn cần bạn đăng nhập Google.
+
 Mọi link dùng dạng `https://minhduc280903.github.io/huong-gia-le/index.html?src=zalo` (thay `zalo` bằng mã kênh: `fb`, `webtretho`, `voz`, `kieubao`, `dich-vu`… — app tự ghi nhận nguồn nào bán được).
 
 ### Bài A — Giới thiệu đơn giản (nhóm gia đình/dòng họ, đăng 1 lần/ngày/tuần)
