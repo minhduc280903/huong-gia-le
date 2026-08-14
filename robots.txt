@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minhduc280903.github.io/huong-gia-le/sitemap.xml
